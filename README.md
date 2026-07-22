@@ -26,6 +26,7 @@ Mission 205 is complete: the player-approved Core Services district provides the
 Mission 206 is complete: the player-approved Government District provides the Command Hall, administrative archive, capital barracks, guard mustering yard, signed entrances, and formal government avenue.
 Mission 207 is complete: the player-approved Residential District provides modular two-story South Ward housing, shared streets and yards, a reserved lot, the Last Lantern Inn, and a blacksmith workshop.
 Mission 208 is complete: the player-approved Cobblemon Adventure HQ provides a gate-facing expedition lodge, briefing hall, map room, quest-board gallery, supply staging, and copper observation tower.
+Mission 209 is complete: Cobblemon Research HQ provides a research atrium, Pokédex archive, laboratory, specimen gallery, lecture hall, and rooftop observatory.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -49,3 +50,4 @@ See [Core Services](docs/CORE_SERVICES.md) for the Mission 205 district layout a
 See [Government District](docs/GOVERNMENT_DISTRICT.md) for the Mission 206 civic and defensive administration layout.
 See [Residential District](docs/RESIDENTIAL_DISTRICT.md) for the Mission 207 housing module, inn, workshop, and validation scope.
 See [Cobblemon Adventure HQ](docs/ADVENTURE_HQ.md) for the Mission 208 expedition architecture and validation scope.
+See [Cobblemon Research HQ](docs/RESEARCH_HQ.md) for the Mission 209 knowledge and Pokédex architecture.
