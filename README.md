@@ -1,3 +1,23 @@
 # Minecrafter
 
 A Cobblemon-based Minecraft RPG where humanity survives behind massive walls while players venture into a dangerous world to reclaim civilization.
+
+The project is being developed as a sequence of small, testable missions. The first milestone is an MVP that proves this loop:
+
+> Spawn → Earn Starter → Leave City → Encounter Wild Pokémon → Return Safely
+
+## Project status
+
+Phase 0 is complete. Missions 001–005 established the repository, selected and documented the architecture, validated the local Fabric server, integrated Cobblemon 1.7.3, and established a tested development and backup workflow.
+
+Phase 1 is in progress. Mission 101 is complete: the fixed spawn courtyard, 10-block protection buffer, mode transitions, safe respawning, and hostile-monster policy have all passed player testing.
+Mission 102 is complete: the persistent objective, M-key lock, terminal-gated selector, starter acquisition, and repeatable destructive test reset have passed player testing.
+
+See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
+See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
+See [Local server](docs/LOCAL_SERVER.md) for installation, startup, connection, and shutdown instructions.
+See [Cobblemon installation](docs/COBBLEMON.md) for pinned mod versions and the modded client workflow.
+See [Development workflow](docs/DEVELOPMENT_WORKFLOW.md) for testing, backups, recovery, and Git practices.
+See [Spawn area](docs/SPAWN_AREA.md) for the Mission 101 behavior and acceptance test.
+See [Party exhaustion](docs/PARTY_EXHAUSTION.md) for the last-usable-Pokémon death rule.
+See [Starter acquisition](docs/STARTER_ACQUISITION.md) for the Mission 102 objective and reset procedure.

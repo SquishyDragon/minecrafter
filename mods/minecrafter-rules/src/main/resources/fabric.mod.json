@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "minecrafter_rules",
+  "version": "${version}",
+  "name": "Minecrafter Rules",
+  "description": "Small server-side gameplay rules for the Minecrafter MVP.",
+  "authors": [
+    "Minecrafter"
+  ],
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.minecrafter.rules.MinecrafterRules"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "cobblemon": "1.7.3"
+  }
+}

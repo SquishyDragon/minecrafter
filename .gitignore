@@ -1,0 +1,13 @@
+# Generated Minecraft server runtime
+/server/*
+!/server/README.md
+
+# Local backups and OS metadata
+/backups/
+.DS_Store
+
+# Local mod build outputs and downloaded build tooling
+/.gradle/
+/mods/*/.gradle/
+/mods/*/build/
+/server/build-tools/
