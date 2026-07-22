@@ -25,14 +25,13 @@ public final class MinecrafterRules implements ModInitializer {
     private static final String STARTER_PROMPTED_TAG = "minecrafter.starter_prompted";
     private static final String TUTORIAL_LEFT_CITY_TAG = "minecrafter.tutorial_left_city";
     private static final String TUTORIAL_COMPLETE_TAG = "minecrafter.tutorial_complete";
-    private static final double BEGINNER_WILDERNESS_RADIUS = 128.0;
-    private static final double BEGINNER_WILDERNESS_RADIUS_SQUARED =
-        BEGINNER_WILDERNESS_RADIUS * BEGINNER_WILDERNESS_RADIUS;
+    private static final double FRONTIER_DEPTH = 96.0;
+    private static final double FRONTIER_DEPTH_SQUARED = FRONTIER_DEPTH * FRONTIER_DEPTH;
     private static final int BEGINNER_WILDERNESS_MAX_LEVEL = 10;
-    private static final double CITY_WALL_BOUNDARY = 12.0;
-    private static final double SAFE_ZONE_BOUNDARY = 22.0;
-    private static final double CITY_CENTER_X = -160.0;
-    private static final double CITY_CENTER_Z = -160.0;
+    private static final double SANCTUARY_MIN_X = -285.0;
+    private static final double SANCTUARY_MAX_X = -131.0;
+    private static final double SANCTUARY_MIN_Z = -285.0;
+    private static final double SANCTUARY_MAX_Z = -131.0;
 
     @Override
     public void onInitialize() {
@@ -75,15 +74,13 @@ public final class MinecrafterRules implements ModInitializer {
         // Cobblemon fires this event before the entity's final coordinates are guaranteed.
         // Its SpawnablePosition is the authoritative location selected by the spawner.
         BlockPos spawnPosition = event.getSpawnablePosition().getPosition();
-        double relativeX = spawnPosition.getX() - CITY_CENTER_X;
-        double relativeZ = spawnPosition.getZ() - CITY_CENTER_Z;
-        if (isInsideSafeZone(relativeX, relativeZ)) {
+        if (isInsideSanctuary(spawnPosition.getX(), spawnPosition.getZ())) {
             event.cancel();
             return;
         }
 
-        double distanceSquared = relativeX * relativeX + relativeZ * relativeZ;
-        if (distanceSquared <= BEGINNER_WILDERNESS_RADIUS_SQUARED
+        if (distanceSquaredFromSanctuary(spawnPosition.getX(), spawnPosition.getZ())
+                <= FRONTIER_DEPTH_SQUARED
             && pokemon.getLevel() > BEGINNER_WILDERNESS_MAX_LEVEL) {
             pokemon.setLevel(BEGINNER_WILDERNESS_MAX_LEVEL);
         }
@@ -98,18 +95,13 @@ public final class MinecrafterRules implements ModInitializer {
         String label;
         if (!player.level().dimension().equals(Level.OVERWORLD)) {
             label = "\u00a7c[ DANGER ZONE ]";
-        } else if (isInsideSafeZone(
-            player.getX() - CITY_CENTER_X,
-            player.getZ() - CITY_CENTER_Z
-        )) {
-            label = "\u00a7a[ SAFE ZONE ]";
+        } else if (isInsideSanctuary(player.getX(), player.getZ())) {
+            label = "\u00a7a[ SANCTUARY ]";
         } else {
-            double relativeX = player.getX() - CITY_CENTER_X;
-            double relativeZ = player.getZ() - CITY_CENTER_Z;
-            double distanceSquared = relativeX * relativeX + relativeZ * relativeZ;
-            label = distanceSquared <= BEGINNER_WILDERNESS_RADIUS_SQUARED
-                ? "\u00a7e[ BEGINNER ZONE ]"
-                : "\u00a7c[ DANGER ZONE ]";
+            label = distanceSquaredFromSanctuary(player.getX(), player.getZ())
+                    <= FRONTIER_DEPTH_SQUARED
+                ? "\u00a7e[ FRONTIER ]"
+                : "\u00a7c[ WILDERNESS ]";
         }
 
         if (!player.getTags().contains(TUTORIAL_LEFT_CITY_TAG)) {
@@ -128,14 +120,12 @@ public final class MinecrafterRules implements ModInitializer {
             return;
         }
 
-        double relativeX = player.getX() - CITY_CENTER_X;
-        double relativeZ = player.getZ() - CITY_CENTER_Z;
-        boolean insideCityWalls = isInsideCityWalls(relativeX, relativeZ);
+        boolean insideCityWalls = isInsideSanctuary(player.getX(), player.getZ());
 
         if (!player.getTags().contains(TUTORIAL_LEFT_CITY_TAG) && !insideCityWalls) {
             player.addTag(TUTORIAL_LEFT_CITY_TAG);
             player.sendSystemMessage(Component.literal(
-                "\u00a7eObjective updated: Explore the beginner wilderness, then return safely to the city."
+                "\u00a7eObjective updated: Explore the frontier, then return safely to the city."
             ));
         } else if (player.getTags().contains(TUTORIAL_LEFT_CITY_TAG) && insideCityWalls) {
             player.addTag(TUTORIAL_COMPLETE_TAG);
@@ -145,24 +135,25 @@ public final class MinecrafterRules implements ModInitializer {
         }
     }
 
-    private static boolean isInsideSafeZone(double relativeX, double relativeZ) {
-        return Math.abs(relativeX) <= SAFE_ZONE_BOUNDARY
-            && Math.abs(relativeZ) <= SAFE_ZONE_BOUNDARY;
+    private static boolean isInsideSanctuary(double x, double z) {
+        return x >= SANCTUARY_MIN_X && x <= SANCTUARY_MAX_X
+            && z >= SANCTUARY_MIN_Z && z <= SANCTUARY_MAX_Z;
     }
 
-    private static boolean isInsideCityWalls(double relativeX, double relativeZ) {
-        return Math.abs(relativeX) < CITY_WALL_BOUNDARY
-            && Math.abs(relativeZ) < CITY_WALL_BOUNDARY;
+    private static double distanceSquaredFromSanctuary(double x, double z) {
+        double deltaX = Math.max(Math.max(SANCTUARY_MIN_X - x, 0.0), x - SANCTUARY_MAX_X);
+        double deltaZ = Math.max(Math.max(SANCTUARY_MIN_Z - z, 0.0), z - SANCTUARY_MAX_Z);
+        return deltaX * deltaX + deltaZ * deltaZ;
     }
 
     private static void removeWildPokemonFromSafeZone(ServerLevel level) {
         AABB searchArea = new AABB(
-            CITY_CENTER_X - SAFE_ZONE_BOUNDARY,
+            SANCTUARY_MIN_X,
             level.getMinBuildHeight(),
-            CITY_CENTER_Z - SAFE_ZONE_BOUNDARY,
-            CITY_CENTER_X + SAFE_ZONE_BOUNDARY + 1.0,
+            SANCTUARY_MIN_Z,
+            SANCTUARY_MAX_X + 1.0,
             level.getMaxBuildHeight(),
-            CITY_CENTER_Z + SAFE_ZONE_BOUNDARY + 1.0
+            SANCTUARY_MAX_Z + 1.0
         );
 
         level.getEntitiesOfClass(PokemonEntity.class, searchArea, entity -> {
@@ -172,10 +163,7 @@ public final class MinecrafterRules implements ModInitializer {
                 return false;
             }
 
-            return isInsideSafeZone(
-                entity.getX() - CITY_CENTER_X,
-                entity.getZ() - CITY_CENTER_Z
-            );
+            return isInsideSanctuary(entity.getX(), entity.getZ());
         }).forEach(PokemonEntity::discard);
     }
 
