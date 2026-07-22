@@ -28,6 +28,7 @@ Mission 207 is complete: the player-approved Residential District provides modul
 Mission 208 is complete: the player-approved Cobblemon Adventure HQ provides a gate-facing expedition lodge, briefing hall, map room, quest-board gallery, supply staging, and copper observation tower.
 Mission 209 is complete: Cobblemon Research HQ provides a research atrium, Pokédex archive, laboratory, specimen gallery, lecture hall, and rooftop observatory.
 Mission 210 is complete: the League campus provides Champion Stadium, Elite Hall, public training grounds, and four reserved gym plots.
+Mission 211 is complete: the capital now has a continuous departure spine, district connectors, maintained paths, civic lamps, and cross-city wayfinding.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -53,3 +54,4 @@ See [Residential District](docs/RESIDENTIAL_DISTRICT.md) for the Mission 207 hou
 See [Cobblemon Adventure HQ](docs/ADVENTURE_HQ.md) for the Mission 208 expedition architecture and validation scope.
 See [Cobblemon Research HQ](docs/RESEARCH_HQ.md) for the Mission 209 knowledge and Pokédex architecture.
 See [League District](docs/LEAGUE_DISTRICT.md) for the Mission 210 stadium, Elite Hall, and training-campus architecture.
+See [Infrastructure](docs/INFRASTRUCTURE.md) for the Mission 211 road, lighting, and wayfinding network.
