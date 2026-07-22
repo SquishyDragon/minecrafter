@@ -18,6 +18,7 @@ Mission 105 is complete: a persistent introductory quest teaches movement, start
 Mission 106 is complete: the full local MVP loop has passed end-to-end player validation.
 
 Phase 2 is in progress. Mission 200 is complete: the coordinate-based capital architecture, districts, headquarters, League campus, housing capacity, and gameplay-zone migration plan are approved.
+Mission 201 is complete: temporary in-world markers validated the approved capital footprint, district separation, headquarters, League campus, housing capacity, and gate placement at player scale.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -32,4 +33,5 @@ See [Safe zone](docs/SAFE_ZONE.md) for the Mission 104 spawn boundary and accept
 See [Introductory quest](docs/INTRODUCTORY_QUEST.md) for the Mission 105 tutorial flow and reset procedure.
 See [MVP validation](docs/MVP_VALIDATION.md) for the Mission 106 acceptance record and deferred LAN-client check.
 See [Phase 2](docs/PHASE_2.md) for the capital-development scope and mission sequence.
-See [Capital blueprint](docs/CAPITAL_BLUEPRINT.md) for the Mission 200 site plan awaiting approval.
+See [Capital blueprint](docs/CAPITAL_BLUEPRINT.md) for the approved Mission 200 site plan.
+See [Capital site marking](docs/CAPITAL_SITE_MARKING.md) for the Mission 201 marker commands and scale-review route.
