@@ -19,6 +19,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.AABB;
 
 import java.util.function.Consumer;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public final class MinecrafterRules implements ModInitializer {
     private static final String STARTER_UNLOCKED_TAG = "minecrafter.starter_unlocked";
@@ -32,6 +35,11 @@ public final class MinecrafterRules implements ModInitializer {
     private static final double SANCTUARY_MAX_X = -131.0;
     private static final double SANCTUARY_MIN_Z = -285.0;
     private static final double SANCTUARY_MAX_Z = -131.0;
+    private static final double WILD_AGGRO_RADIUS = 12.0;
+    private static final double AUTO_BATTLE_RADIUS_SQUARED = 3.0 * 3.0;
+    private static final int AGGRO_SCAN_INTERVAL_TICKS = 10;
+    private static final int FAILED_BATTLE_COOLDOWN_TICKS = 40;
+    private static final Map<UUID, Long> NEXT_BATTLE_ATTEMPT = new HashMap<>();
 
     @Override
     public void onInitialize() {
@@ -55,12 +63,59 @@ public final class MinecrafterRules implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             removeWildPokemonFromSafeZone(server.overworld());
+            updateAggressiveWildPokemon(server.overworld());
             server.getPlayerList().getPlayers().forEach(player -> {
                 enforceStarterLock(player);
                 updateTutorial(player);
                 displayZoneLabel(player);
             });
         });
+    }
+
+    private static void updateAggressiveWildPokemon(ServerLevel level) {
+        long gameTime = level.getGameTime();
+        if (gameTime % AGGRO_SCAN_INTERVAL_TICKS != 0) {
+            return;
+        }
+
+        level.players().forEach(player -> {
+            if (!player.isAlive() || player.isCreative() || player.isSpectator()
+                || !player.getTags().contains(STARTER_UNLOCKED_TAG)
+                || isInsideSanctuary(player.getX(), player.getZ())) {
+                return;
+            }
+
+            level.getEntitiesOfClass(
+                PokemonEntity.class,
+                player.getBoundingBox().inflate(WILD_AGGRO_RADIUS),
+                entity -> entity.getPokemon().isWild()
+                    && !entity.isBattling()
+                    && !entity.isBusy()
+                    && entity.getTicksLived() >= 40
+                    && !isInsideSanctuary(entity.getX(), entity.getZ())
+            ).stream().min((first, second) -> Double.compare(
+                first.distanceToSqr(player),
+                second.distanceToSqr(player)
+            )).ifPresent(entity -> {
+                double distanceSquared = entity.distanceToSqr(player);
+                if (distanceSquared <= AUTO_BATTLE_RADIUS_SQUARED
+                    && gameTime >= NEXT_BATTLE_ATTEMPT.getOrDefault(entity.getUUID(), 0L)) {
+                    if (!entity.forceBattle(player)) {
+                        NEXT_BATTLE_ATTEMPT.put(
+                            entity.getUUID(),
+                            gameTime + FAILED_BATTLE_COOLDOWN_TICKS
+                        );
+                    }
+                    return;
+                }
+
+                entity.getNavigation().moveTo(player, 1.2);
+            });
+        });
+
+        NEXT_BATTLE_ATTEMPT.entrySet().removeIf(entry ->
+            entry.getValue() + 200 < gameTime
+        );
     }
 
     private static void applyWildSpawnRules(SpawnEvent<PokemonEntity> event) {

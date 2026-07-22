@@ -2,6 +2,8 @@
 
 A Cobblemon-based Minecraft RPG where humanity survives behind massive walls while players venture into a dangerous world to reclaim civilization.
 
+Wild Pokémon outside the Sanctuary pursue eligible players and initiate battles automatically at close range; the walled capital remains peaceful.
+
 The project is being developed as a sequence of small, testable missions. The first milestone is an MVP that proves this loop:
 
 > Spawn → Earn Starter → Leave City → Encounter Wild Pokémon → Return Safely
