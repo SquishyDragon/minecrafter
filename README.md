@@ -23,6 +23,7 @@ Mission 202 is complete: permanent terraced walls, towers, patrol access, the so
 Mission 203 is complete: the player-approved central plaza now provides the capital spawn, four-way navigation, memorial, gardens, information kiosks, lighting, and reserved future civic-NPC positions.
 Mission 204 is complete: the Starter District adds a terminal pavilion, plaza route, practice yard, Upper Ward housing shell, and staging shelter while preserving the player-validated starter flow.
 Mission 205 is complete: the player-approved Core Services district provides the Cobblemon Center, Cobblemon Mart, city storage, information support, signed entrances, maintained paths, and a connected service avenue.
+Mission 206 is complete: the player-approved Government District provides the Command Hall, administrative archive, capital barracks, guard mustering yard, signed entrances, and formal government avenue.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -43,3 +44,4 @@ See [Defensive walls](docs/DEFENSIVE_WALLS.md) for the Mission 202 prototype and
 See [Central plaza](docs/CENTRAL_PLAZA.md) for the Mission 203 layout, build function, and acceptance test.
 See [Starter District](docs/STARTER_DISTRICT.md) for the Mission 204 architecture and regression test.
 See [Core Services](docs/CORE_SERVICES.md) for the Mission 205 district layout and validation scope.
+See [Government District](docs/GOVERNMENT_DISTRICT.md) for the Mission 206 civic and defensive administration layout.
