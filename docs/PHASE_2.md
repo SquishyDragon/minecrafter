@@ -50,8 +50,11 @@ The Frontier is measured outward from the permanent wall footprint rather than f
 6. Mission 205 — Core Services
 7. Mission 206 — Government District
 8. Mission 207 — Residential District
-9. Mission 208 — Roads and Infrastructure
-10. Mission 209 — Environmental Storytelling
-11. Mission 210 — Polish and Regression Testing
+9. Mission 208 — Cobblemon Adventure HQ
+10. Mission 209 — Cobblemon Research HQ
+11. Mission 210 — League and Training District
+12. Mission 211 — Roads and Infrastructure
+13. Mission 212 — Environmental Storytelling
+14. Mission 213 — Polish and Regression Testing
 
 All permanent world edits require a verified backup. Reusable wall, road, tower, gate, lighting, and building modules should be stored as version-controlled structure templates when practical.
