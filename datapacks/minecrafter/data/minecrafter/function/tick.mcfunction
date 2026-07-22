@@ -4,9 +4,9 @@ tag @a remove minecrafter.spawn_inside
 # Introduce the starter objective once, and open Cobblemon's selector at the terminal.
 execute as @a[tag=!minecrafter.starter_unlocked,tag=!minecrafter.starter_instructed] run function minecrafter:starter_intro
 execute as @a[tag=!minecrafter.starter_unlocked] run title @s actionbar {"text":"Objective: Step onto the gold plate to choose your starter Pokémon","color":"gold"}
-execute in minecraft:overworld positioned 0 65 -8 as @a[distance=..1.25,tag=!minecrafter.starter_unlocked,tag=!minecrafter.starter_prompted] run function minecrafter:starter_prompt
-execute in minecraft:overworld positioned 0 65 -8 as @a[distance=2..,tag=!minecrafter.starter_unlocked] run tag @s remove minecrafter.starter_prompted
-execute in minecraft:overworld positioned -22 -64 -22 run tag @a[dx=44,dy=383,dz=44] add minecrafter.spawn_inside
+execute in minecraft:overworld positioned -160 70 -168 as @a[distance=..1.25,tag=!minecrafter.starter_unlocked,tag=!minecrafter.starter_prompted] run function minecrafter:starter_prompt
+execute in minecraft:overworld positioned -160 70 -168 as @a[distance=2..,tag=!minecrafter.starter_unlocked] run tag @s remove minecrafter.starter_prompted
+execute in minecraft:overworld positioned -182 -64 -182 run tag @a[dx=44,dy=383,dz=44] add minecrafter.spawn_inside
 tag @a[tag=minecrafter.spawn_inside,gamemode=survival] add minecrafter.spawn_protected
 gamemode adventure @a[tag=minecrafter.spawn_protected,gamemode=survival]
 
