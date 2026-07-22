@@ -12,18 +12,24 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
 
 import java.util.function.Consumer;
 
 public final class MinecrafterRules implements ModInitializer {
     private static final String STARTER_UNLOCKED_TAG = "minecrafter.starter_unlocked";
     private static final String STARTER_PROMPTED_TAG = "minecrafter.starter_prompted";
+    private static final String TUTORIAL_LEFT_CITY_TAG = "minecrafter.tutorial_left_city";
+    private static final String TUTORIAL_COMPLETE_TAG = "minecrafter.tutorial_complete";
     private static final double BEGINNER_WILDERNESS_RADIUS = 128.0;
     private static final double BEGINNER_WILDERNESS_RADIUS_SQUARED =
         BEGINNER_WILDERNESS_RADIUS * BEGINNER_WILDERNESS_RADIUS;
     private static final int BEGINNER_WILDERNESS_MAX_LEVEL = 10;
+    private static final double CITY_WALL_BOUNDARY = 12.0;
     private static final double SAFE_ZONE_BOUNDARY = 22.0;
     private static final double CITY_CENTER_X = -160.0;
     private static final double CITY_CENTER_Z = -160.0;
@@ -48,23 +54,29 @@ public final class MinecrafterRules implements ModInitializer {
             MinecrafterRules::applyWildSpawnRules
         );
 
-        ServerTickEvents.END_SERVER_TICK.register(server ->
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            removeWildPokemonFromSafeZone(server.overworld());
             server.getPlayerList().getPlayers().forEach(player -> {
                 enforceStarterLock(player);
+                updateTutorial(player);
                 displayZoneLabel(player);
-            })
-        );
+            });
+        });
     }
 
     private static void applyWildSpawnRules(SpawnEvent<PokemonEntity> event) {
         PokemonEntity entity = event.getEntity();
         Pokemon pokemon = entity.getPokemon();
-        if (!pokemon.isWild() || !entity.level().dimension().equals(Level.OVERWORLD)) {
+        if (!pokemon.isWild()
+            || !event.getSpawnablePosition().getWorld().dimension().equals(Level.OVERWORLD)) {
             return;
         }
 
-        double relativeX = entity.getX() - CITY_CENTER_X;
-        double relativeZ = entity.getZ() - CITY_CENTER_Z;
+        // Cobblemon fires this event before the entity's final coordinates are guaranteed.
+        // Its SpawnablePosition is the authoritative location selected by the spawner.
+        BlockPos spawnPosition = event.getSpawnablePosition().getPosition();
+        double relativeX = spawnPosition.getX() - CITY_CENTER_X;
+        double relativeZ = spawnPosition.getZ() - CITY_CENTER_Z;
         if (isInsideSafeZone(relativeX, relativeZ)) {
             event.cancel();
             return;
@@ -100,12 +112,71 @@ public final class MinecrafterRules implements ModInitializer {
                 : "\u00a7c[ DANGER ZONE ]";
         }
 
+        if (!player.getTags().contains(TUTORIAL_LEFT_CITY_TAG)) {
+            label += " \u00a77| \u00a76Objective: Leave the city through a gate";
+        } else if (!player.getTags().contains(TUTORIAL_COMPLETE_TAG)) {
+            label += " \u00a77| \u00a76Objective: Return safely to the city";
+        }
+
         player.displayClientMessage(Component.literal(label), true);
+    }
+
+    private static void updateTutorial(ServerPlayer player) {
+        if (!player.getTags().contains(STARTER_UNLOCKED_TAG)
+            || player.getTags().contains(TUTORIAL_COMPLETE_TAG)
+            || !player.level().dimension().equals(Level.OVERWORLD)) {
+            return;
+        }
+
+        double relativeX = player.getX() - CITY_CENTER_X;
+        double relativeZ = player.getZ() - CITY_CENTER_Z;
+        boolean insideCityWalls = isInsideCityWalls(relativeX, relativeZ);
+
+        if (!player.getTags().contains(TUTORIAL_LEFT_CITY_TAG) && !insideCityWalls) {
+            player.addTag(TUTORIAL_LEFT_CITY_TAG);
+            player.sendSystemMessage(Component.literal(
+                "\u00a7eObjective updated: Explore the beginner wilderness, then return safely to the city."
+            ));
+        } else if (player.getTags().contains(TUTORIAL_LEFT_CITY_TAG) && insideCityWalls) {
+            player.addTag(TUTORIAL_COMPLETE_TAG);
+            player.sendSystemMessage(Component.literal(
+                "\u00a7aTutorial complete: You earned a starter, left the city, and returned safely."
+            ));
+        }
     }
 
     private static boolean isInsideSafeZone(double relativeX, double relativeZ) {
         return Math.abs(relativeX) <= SAFE_ZONE_BOUNDARY
             && Math.abs(relativeZ) <= SAFE_ZONE_BOUNDARY;
+    }
+
+    private static boolean isInsideCityWalls(double relativeX, double relativeZ) {
+        return Math.abs(relativeX) < CITY_WALL_BOUNDARY
+            && Math.abs(relativeZ) < CITY_WALL_BOUNDARY;
+    }
+
+    private static void removeWildPokemonFromSafeZone(ServerLevel level) {
+        AABB searchArea = new AABB(
+            CITY_CENTER_X - SAFE_ZONE_BOUNDARY,
+            level.getMinBuildHeight(),
+            CITY_CENTER_Z - SAFE_ZONE_BOUNDARY,
+            CITY_CENTER_X + SAFE_ZONE_BOUNDARY + 1.0,
+            level.getMaxBuildHeight(),
+            CITY_CENTER_Z + SAFE_ZONE_BOUNDARY + 1.0
+        );
+
+        level.getEntitiesOfClass(PokemonEntity.class, searchArea, entity -> {
+            // Let a newly created entity exist for two ticks so clients receive its spawn
+            // before its removal. Removing it in the creation tick can leave a visual ghost.
+            if (!entity.getPokemon().isWild() || entity.getTicksLived() < 2) {
+                return false;
+            }
+
+            return isInsideSafeZone(
+                entity.getX() - CITY_CENTER_X,
+                entity.getZ() - CITY_CENTER_Z
+            );
+        }).forEach(PokemonEntity::discard);
     }
 
     private static void enforceStarterLock(ServerPlayer player) {

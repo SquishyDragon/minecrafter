@@ -8,10 +8,12 @@ Mission 104 makes the protected city a clear Pokémon-free sanctuary while prese
 - Natural wild-Pokémon spawn events inside that square are canceled by the server.
 - Wild Pokémon can spawn immediately outside the square in the beginner wilderness.
 - Owned Pokémon are not affected, so players can still send out their party inside the city.
-- A Pokémon that naturally wanders across the boundary is not deleted. Mission 104 controls spawning rather than continuously removing entities.
+- A wild Pokémon that wanders across the safe-zone boundary is immediately despawned without a death animation.
+- Cleanup waits two server ticks (about one tenth of a second) before removal so the client receives spawn and removal packets in order instead of retaining a visual ghost.
+- The server checks only the small safe-zone bounding box, avoiding a world-wide entity scan.
 - The persistent green, yellow, and red action-bar labels communicate safe, beginner, and danger areas.
 
-The spawn check shares one boundary helper with the HUD. This prevents the displayed safe zone and the actual spawning rule from drifting apart as the server evolves.
+The spawn check shares one boundary helper with the HUD. This prevents the displayed safe zone and the actual spawning rule from drifting apart as the server evolves. It reads Cobblemon's authoritative `SpawnablePosition`; the entity itself may not yet contain its final coordinates when the cancellable event fires.
 
 ## Acceptance test
 

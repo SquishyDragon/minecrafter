@@ -6,6 +6,7 @@ Mission 101 establishes a small, consistent, protected spawn courtyard. It was r
 
 - The exact world spawn is the center of the courtyard; random spawn radius is disabled.
 - The 25×25 courtyard has a solid floor, perimeter wall, gates in each cardinal direction, and lighting.
+- Tutorial gate crossings use the physical courtyard boundary, 12 blocks from the center; they do not use the larger protection boundary.
 - Survival players entering the square from `x = -182…-138` and `z = -182…-138` receive a server-managed tag and switch to Adventure mode, preventing block modification. This extends exactly 10 blocks beyond each courtyard wall.
 - Tagged players receive short, continuously renewed Resistance and Regeneration effects while inside.
 - Crossing beyond the buffered square restores Survival mode and removes the server-managed tag.
