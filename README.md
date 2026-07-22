@@ -21,6 +21,7 @@ Phase 2 is in progress. Mission 200 is complete: the coordinate-based capital ar
 Mission 201 is complete: temporary in-world markers validated the approved capital footprint, district separation, headquarters, League campus, housing capacity, and gate placement at player scale.
 Mission 202 is complete: permanent terraced walls, towers, patrol access, the south gate, graded construction ground, and wall-based Sanctuary/Frontier/Wilderness boundaries are installed and player-approved.
 Mission 203 is complete: the player-approved central plaza now provides the capital spawn, four-way navigation, memorial, gardens, information kiosks, lighting, and reserved future civic-NPC positions.
+Mission 204 is complete: the Starter District adds a terminal pavilion, plaza route, practice yard, Upper Ward housing shell, and staging shelter while preserving the player-validated starter flow.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -39,3 +40,4 @@ See [Capital blueprint](docs/CAPITAL_BLUEPRINT.md) for the approved Mission 200 
 See [Capital site marking](docs/CAPITAL_SITE_MARKING.md) for the Mission 201 marker commands and scale-review route.
 See [Defensive walls](docs/DEFENSIVE_WALLS.md) for the Mission 202 prototype and acceptance test.
 See [Central plaza](docs/CENTRAL_PLAZA.md) for the Mission 203 layout, build function, and acceptance test.
+See [Starter District](docs/STARTER_DISTRICT.md) for the Mission 204 architecture and regression test.
