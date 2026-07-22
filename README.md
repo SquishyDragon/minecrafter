@@ -17,6 +17,8 @@ Mission 104 is complete: wild Pokemon spawns are blocked inside the protected ci
 Mission 105 is complete: a persistent introductory quest teaches movement, starter acquisition, leaving through a physical gate, and returning safely.
 Mission 106 is complete: the full local MVP loop has passed end-to-end player validation.
 
+Phase 2 is in progress. Mission 200 is complete: the coordinate-based capital architecture, districts, headquarters, League campus, housing capacity, and gameplay-zone migration plan are approved.
+
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
 See [Local server](docs/LOCAL_SERVER.md) for installation, startup, connection, and shutdown instructions.
@@ -29,3 +31,5 @@ See [Wilderness](docs/WILDERNESS.md) for the Mission 103 level boundary and acce
 See [Safe zone](docs/SAFE_ZONE.md) for the Mission 104 spawn boundary and acceptance test.
 See [Introductory quest](docs/INTRODUCTORY_QUEST.md) for the Mission 105 tutorial flow and reset procedure.
 See [MVP validation](docs/MVP_VALIDATION.md) for the Mission 106 acceptance record and deferred LAN-client check.
+See [Phase 2](docs/PHASE_2.md) for the capital-development scope and mission sequence.
+See [Capital blueprint](docs/CAPITAL_BLUEPRINT.md) for the Mission 200 site plan awaiting approval.
