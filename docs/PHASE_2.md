@@ -16,8 +16,8 @@ Buildings may provide finished architecture, navigable interiors, signs, and res
 
 Examples:
 
-- A Pokémon Center reserves a healing area; it does not automatically add new healing mechanics.
-- A Poké Mart contains a future shop counter; it does not automatically create an economy.
+- A Cobblemon Center reserves a healing area; it does not automatically add new healing mechanics.
+- A Cobblemon Mart contains a future shop counter; it does not automatically create an economy.
 - A training area provides an arena and props; it does not automatically grant combat rewards.
 - Basic supplies remain decorative or limited to already-approved items until their balance is scoped.
 - Housing is built for future population, but villagers, beds, workstations, breeding, professions, pathfinding controls, and village mechanics remain a later gameplay/operations scope.

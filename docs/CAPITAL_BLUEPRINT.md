@@ -35,8 +35,8 @@ North is toward decreasing Z.
                 | Barracks       | Pokédex wing  | Onboarding yard      |
                 |----------------+---------------+----------------------|
                 | LEAGUE CAMPUS  | CENTRAL PLAZA | Core Services        |
- WEST SERVICE   | Homes / Inn    | Spawn / lore  | Pokémon Center       | EAST EXPANSION
- GATE (sealed)  | Neighborhood   | Wayfinding    | Poké Mart / storage  | GATE (sealed)
+ WEST SERVICE   | Homes / Inn    | Spawn / lore  | Cobblemon Center      | EAST EXPANSION
+ GATE (sealed)  | Neighborhood   | Wayfinding    | Cobblemon Mart/storage| GATE (sealed)
                 |----------------+---------------+----------------------|
                 | Gyms / Elite   | SOUTH GATE    | ADVENTURE HQ         |
                 | Champion Bowl  | Quest staging | Briefing / maps      |
@@ -57,7 +57,7 @@ Coordinates are planning envelopes. Roads, setbacks, and landscaping are include
 | Starter / Upper Ward | `x=-174…-132`, `z=-174…-132` | existing starter courtyard, onboarding route, training yard, terraced housing |
 | Government District | `x=-284…-230`, `z=-186…-132` | Command Hall, barracks access, administrative shell |
 | Cobblemon Research HQ | `x=-226…-190`, `z=-186…-132` | laboratories, Pokédex archive, specimen displays, future research quest positions |
-| Core Services | `x=-186…-132`, `z=-226…-190` | Pokémon Center, Poké Mart, storage, information support |
+| Core Services | `x=-186…-132`, `z=-226…-190` | Cobblemon Center, Cobblemon Mart, storage, information support |
 | League and Training District | `x=-284…-230`, `z=-284…-190` | training campus, gym plots, Elite Hall, Champion Stadium, future opponent positions |
 | Cobblemon Adventure HQ | `x=-186…-150`, `z=-284…-246` | expedition briefing hall, quest board space, map room, supply staging, future quest-giver positions |
 | South Housing Ward | `x=-186…-132`, `z=-244…-230` | standard homes, shared yards, future villager population |
