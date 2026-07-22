@@ -30,6 +30,7 @@ Mission 209 is complete: Cobblemon Research HQ provides a research atrium, Poké
 Mission 210 is complete: the League campus provides Champion Stadium, Elite Hall, public training grounds, and four reserved gym plots.
 Mission 211 is complete: the capital now has a continuous departure spine, district connectors, maintained paths, civic lamps, and cross-city wayfinding.
 Mission 212 is complete: restrained environmental vignettes now communicate repair, remembrance, patrols, expeditions, research, communal life, and continual preparation.
+Mission 213 is implementation-complete: temporary markers are removed, lighting seams are closed, regression checks pass, and Phase 2 awaits consolidated player review.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -57,3 +58,4 @@ See [Cobblemon Research HQ](docs/RESEARCH_HQ.md) for the Mission 209 knowledge a
 See [League District](docs/LEAGUE_DISTRICT.md) for the Mission 210 stadium, Elite Hall, and training-campus architecture.
 See [Infrastructure](docs/INFRASTRUCTURE.md) for the Mission 211 road, lighting, and wayfinding network.
 See [Environmental storytelling](docs/ENVIRONMENTAL_STORYTELLING.md) for the Mission 212 world-building vignettes.
+See [Phase 2 review](docs/PHASE_2_REVIEW.md) for the Mission 213 review route and regression checklist.
