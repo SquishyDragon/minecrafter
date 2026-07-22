@@ -5,5 +5,5 @@ tag @s remove minecrafter.starter_prompted
 tag @s remove minecrafter.starter_instructed
 tag @s remove minecrafter.tutorial_left_city
 tag @s remove minecrafter.tutorial_complete
-tp @s -160 71 -160
+tp @s -208 71 -220
 tellraw @s [{"text":"Starter test state reset. Your party and PC were cleared.","color":"red"}]
