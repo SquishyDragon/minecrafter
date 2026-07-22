@@ -10,11 +10,12 @@ The project is being developed as a sequence of small, testable missions. The fi
 
 Phase 0 is complete. Missions 001–005 established the repository, selected and documented the architecture, validated the local Fabric server, integrated Cobblemon 1.7.3, and established a tested development and backup workflow.
 
-Phase 1 is in progress. Mission 101 is complete: the fixed spawn courtyard, 10-block protection buffer, mode transitions, safe respawning, and hostile-monster policy have all passed player testing.
+Phase 1 MVP is complete. Mission 101 established the fixed spawn courtyard, 10-block protection buffer, mode transitions, safe respawning, and hostile-monster policy.
 Mission 102 is complete: the persistent objective, M-key lock, terminal-gated selector, starter acquisition, and repeatable destructive test reset have passed player testing.
 Mission 103 is complete: the relocated plains courtyard anchors a labeled beginner wilderness, caps nearby wild Pokemon at level 10, and restores normal difficulty beyond 128 blocks.
 Mission 104 is complete: wild Pokemon spawns are blocked inside the protected city while owned Pokemon and nearby wilderness encounters remain available.
 Mission 105 is complete: a persistent introductory quest teaches movement, starter acquisition, leaving through a physical gate, and returning safely.
+Mission 106 is complete: the full local MVP loop has passed end-to-end player validation.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -27,3 +28,4 @@ See [Starter acquisition](docs/STARTER_ACQUISITION.md) for the Mission 102 objec
 See [Wilderness](docs/WILDERNESS.md) for the Mission 103 level boundary and acceptance test.
 See [Safe zone](docs/SAFE_ZONE.md) for the Mission 104 spawn boundary and acceptance test.
 See [Introductory quest](docs/INTRODUCTORY_QUEST.md) for the Mission 105 tutorial flow and reset procedure.
+See [MVP validation](docs/MVP_VALIDATION.md) for the Mission 106 acceptance record and deferred LAN-client check.
