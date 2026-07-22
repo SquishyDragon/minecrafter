@@ -13,6 +13,7 @@ Phase 0 is complete. Missions 001–005 established the repository, selected and
 Phase 1 is in progress. Mission 101 is complete: the fixed spawn courtyard, 10-block protection buffer, mode transitions, safe respawning, and hostile-monster policy have all passed player testing.
 Mission 102 is complete: the persistent objective, M-key lock, terminal-gated selector, starter acquisition, and repeatable destructive test reset have passed player testing.
 Mission 103 is complete: the relocated plains courtyard anchors a labeled beginner wilderness, caps nearby wild Pokemon at level 10, and restores normal difficulty beyond 128 blocks.
+Mission 104 is complete: wild Pokemon spawns are blocked inside the protected city while owned Pokemon and nearby wilderness encounters remain available.
 
 See [Project setup](docs/PROJECT_SETUP.md) for the verified environment, prerequisites, and initial workflow.
 See [Architecture](docs/ARCHITECTURE.md) for the stack decision and project boundaries.
@@ -23,3 +24,4 @@ See [Spawn area](docs/SPAWN_AREA.md) for the Mission 101 behavior and acceptance
 See [Party exhaustion](docs/PARTY_EXHAUSTION.md) for the last-usable-Pokémon death rule.
 See [Starter acquisition](docs/STARTER_ACQUISITION.md) for the Mission 102 objective and reset procedure.
 See [Wilderness](docs/WILDERNESS.md) for the Mission 103 level boundary and acceptance test.
+See [Safe zone](docs/SAFE_ZONE.md) for the Mission 104 spawn boundary and acceptance test.

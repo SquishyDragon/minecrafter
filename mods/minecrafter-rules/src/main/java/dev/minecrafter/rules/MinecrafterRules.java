@@ -44,8 +44,8 @@ public final class MinecrafterRules implements ModInitializer {
             event.getPlayer().addTag(STARTER_UNLOCKED_TAG)
         );
 
-        CobblemonEvents.POKEMON_ENTITY_SPAWN.subscribe((Consumer<SpawnEvent<PokemonEntity>>) event ->
-            applyBeginnerWildernessLevel(event.getEntity())
+        CobblemonEvents.POKEMON_ENTITY_SPAWN.subscribe((Consumer<SpawnEvent<PokemonEntity>>)
+            MinecrafterRules::applyWildSpawnRules
         );
 
         ServerTickEvents.END_SERVER_TICK.register(server ->
@@ -56,7 +56,8 @@ public final class MinecrafterRules implements ModInitializer {
         );
     }
 
-    private static void applyBeginnerWildernessLevel(PokemonEntity entity) {
+    private static void applyWildSpawnRules(SpawnEvent<PokemonEntity> event) {
+        PokemonEntity entity = event.getEntity();
         Pokemon pokemon = entity.getPokemon();
         if (!pokemon.isWild() || !entity.level().dimension().equals(Level.OVERWORLD)) {
             return;
@@ -64,6 +65,11 @@ public final class MinecrafterRules implements ModInitializer {
 
         double relativeX = entity.getX() - CITY_CENTER_X;
         double relativeZ = entity.getZ() - CITY_CENTER_Z;
+        if (isInsideSafeZone(relativeX, relativeZ)) {
+            event.cancel();
+            return;
+        }
+
         double distanceSquared = relativeX * relativeX + relativeZ * relativeZ;
         if (distanceSquared <= BEGINNER_WILDERNESS_RADIUS_SQUARED
             && pokemon.getLevel() > BEGINNER_WILDERNESS_MAX_LEVEL) {
@@ -80,8 +86,10 @@ public final class MinecrafterRules implements ModInitializer {
         String label;
         if (!player.level().dimension().equals(Level.OVERWORLD)) {
             label = "\u00a7c[ DANGER ZONE ]";
-        } else if (Math.abs(player.getX() - CITY_CENTER_X) <= SAFE_ZONE_BOUNDARY
-            && Math.abs(player.getZ() - CITY_CENTER_Z) <= SAFE_ZONE_BOUNDARY) {
+        } else if (isInsideSafeZone(
+            player.getX() - CITY_CENTER_X,
+            player.getZ() - CITY_CENTER_Z
+        )) {
             label = "\u00a7a[ SAFE ZONE ]";
         } else {
             double relativeX = player.getX() - CITY_CENTER_X;
@@ -93,6 +101,11 @@ public final class MinecrafterRules implements ModInitializer {
         }
 
         player.displayClientMessage(Component.literal(label), true);
+    }
+
+    private static boolean isInsideSafeZone(double relativeX, double relativeZ) {
+        return Math.abs(relativeX) <= SAFE_ZONE_BOUNDARY
+            && Math.abs(relativeZ) <= SAFE_ZONE_BOUNDARY;
     }
 
     private static void enforceStarterLock(ServerPlayer player) {
